@@ -1,0 +1,256 @@
+@import url(https://db.onlinewebfonts.com/c/3066b11123e63381b8e2aa554b18bf32?family=Bauhaus+93+V1);
+@import url(https://db.onlinewebfonts.com/c/0033a2fbc0329740fb86c1cfd134cb94?family=Roboto);
+
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
+}
+
+body{
+    font-family: 'Roboto', sans-serif;
+}
+
+.side-menu{
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 300px;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: #fff;
+    background: url(../Images/bg.jpg);
+    background-size: cover;
+    background-position: center;
+    transition: 0.3s;
+}
+
+.side-menu::before{
+    position: absolute;
+    content: '';
+    height: 100%;
+    width: 300px;
+    background-color: rgb(255, 255, 255, 0.3);
+}
+
+.side-menu ul{
+    position: relative;
+    text-align: left;
+}
+
+.side-menu ul li{
+    position: relative;
+    list-style: none;
+    margin-bottom: 10px;
+}
+
+.side-menu ul li a {
+    text-decoration: none;
+    font-size: 20px;
+    color: #467b63;
+}
+
+.banner{
+    overflow: hidden;
+    position: relative;
+    min-height: 100vh;
+    right: 0;
+    width: 100%;
+    background: url(../Images/bg.jpg) no-repeat;
+    background-position: center;
+    background-size: cover;
+    filter: brightness(105%);
+    transition: 0.5s;
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+}
+
+.banner.active{
+    right: 300px;
+}
+
+.banner::before{
+    position:absolute;
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: rgb(0, 0, 0, 0.45);
+}
+
+.banner .nav{
+    z-index: 10;
+    padding: 0 0 0 2.5rem;
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 12%;
+    width: 94%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+}
+
+.banner .nav::before{
+    content: '' ;
+    top: 100%;
+    left: 0;
+    position: absolute;
+    height: 1px;
+    width: 100%;
+    background: #fff;
+}
+
+.banner .nav .logo{
+    margin-left: 5em;
+    text-align: center;
+}
+
+.banner .nav .logo a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 2.3em;
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-family: 'Bauhaus 93 V1', sans-serif;
+}
+
+.banner .nav ul li{
+    display: inline-block;
+    position: relative;
+    list-style: none;
+    margin-right: 3em;
+}
+
+.banner .nav ul li a{
+    text-decoration: none;
+    color: #fff;
+    font-size: 1.1em;
+    font-weight: 500;
+    letter-spacing: 2px;
+    transition: 0.3s; /*> Alteração feita aqui<*/
+}
+
+.banner .nav ul li a::after{
+    position: absolute;
+    content: '';
+    height: 2px;
+    width: 80%;
+    top: 120%;
+    left: 0;
+    background: #fff;
+    border-radius: 50px;
+    transform: scale(0);
+    visibility: hidden;
+    transition: transform linear 0.2s;
+}
+
+.banner .nav ul li a:hover::after{
+    transform: scale(1);
+    visibility: visible;
+}
+
+.banner .title{
+    z-index: 10;
+    transform: translateY(-20%);
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.banner .title h1{
+    color: #fff;
+    font-size: 8em;
+    letter-spacing: 5px;
+    font-weight: 100;
+    font-family: 'Bauhaus 93 V1', sans-serif;
+}
+
+.banner .title p{
+    color: #fff;
+    font-size: 2em;
+    letter-spacing: 2px;
+    margin-bottom: 60px;
+}
+
+.banner .title a{
+    padding: 0.5em 1.5em;
+    text-decoration: none;
+    border: 1px solid rgb(255, 255, 255, 0.3s);
+    background: rgba(255, 255, 255, 0.3);
+    outline-style:none ;
+    color: #fff;
+    font-size: 1.5 em;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.banner .title a:hover{
+    color: #467b63;
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.banner .side-bar{
+    z-index: 10;
+    position: absolute;
+    width: 6%;
+    height: 100%;
+    top: 0;
+    right: 0;
+}
+
+.banner .side-bar::before{
+    position: absolute;
+    content: '';
+    left: 0;
+    top: 0;
+    width: 1px;
+    height: 100%;
+    background: #fff;
+    opacity: 0.6;
+}
+
+.banner .side-bar .menu-bar{
+    height: 12%;
+    background: url('..images/menu.png') no-repeat;
+    background-size: 25px;
+    background-position: center;
+    cursor: pointer;
+}
+
+
+.banner .side-bar .menu-bar :active{
+    height: 12%;
+    background: url('..images/close.png') no-repeat;
+    background-size: 25px;
+    background-position: center;
+}
+
+.banner .side-bar .sci-icon{
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.banner .side-bar .sci-icon::before{
+    position:absolute;
+    content: '';
+    left: 0;
+    top: 12;
+    height: 1px;
+    width: 100%;
+    background: #fff;
+    opacity: 0.6;
+} 
